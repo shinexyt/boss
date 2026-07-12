@@ -1,7 +1,6 @@
 export class Screens {
-  constructor(element, bosses) {
+  constructor(element) {
     this.element = element;
-    this.bosses = bosses;
   }
 
   menu(onStart) {
@@ -10,22 +9,12 @@ export class Screens {
       <div class="panel">
         <div class="eyebrow">BULLET HELL BOSS FIGHT</div>
         <h1>万物皆可 Boss</h1>
-        <p class="subtitle">躲开弹幕，自动开火。<br>今天，连周一也能被打败。</p>
-        <select class="boss-picker" aria-label="选择 Boss">
-          ${this.bosses.map((boss, index) => `<option value="${index}">${boss.boss_name} · ${boss.difficulty_tag}</option>`).join("")}
-        </select>
+        <p class="subtitle">输入一个词，让 AI 为你召唤专属宿敌。</p>
         <div class="button-row">
-          <button type="button" data-start="selected">开始战斗</button>
-          <button type="button" class="secondary" data-start="random">随机 Boss</button>
+          <button type="button" data-start>开始挑战</button>
         </div>
       </div>`;
-    this.element.querySelectorAll("[data-start]").forEach((button) => {
-      button.addEventListener("click", () => {
-        const selected = Number(this.element.querySelector("select").value);
-        const index = button.dataset.start === "random" ? Math.floor(Math.random() * this.bosses.length) : selected;
-        onStart(this.bosses[index]);
-      });
-    });
+    this.element.querySelector("[data-start]").addEventListener("click", onStart);
   }
 
   result({ victory, boss, elapsed, record }, onRestart, onMenu) {

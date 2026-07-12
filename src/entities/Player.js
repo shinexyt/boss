@@ -30,7 +30,7 @@ export class Player {
     }
     this.x = Math.min(bounds.right, Math.max(bounds.left, this.x));
     this.y = Math.min(bounds.bottom, Math.max(bounds.top, this.y));
-    this.fireCooldown -= delta * 1000;
+    this.fireCooldown = Math.max(0, this.fireCooldown - delta * CONFIG.millisecondsPerFrame);
   }
 
   fire() {

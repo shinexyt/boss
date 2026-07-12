@@ -11,10 +11,33 @@ npm install
 npm run dev
 ```
 
+`npm run dev` 会同时启动 Vite 前端与本地 Boss API。默认没有配置 API Key 时，后端会自动使用兜底 Boss，方便完整体验和本地开发。
+
+### 配置 AI
+
+复制 `.env.example` 为 `.env`，填入 OpenAI 兼容供应商的配置：
+
+```bash
+AI_PROVIDER=deepseek
+AI_BASE_URL=https://api.deepseek.com/v1
+AI_MODEL=deepseek-chat
+AI_API_KEY=your-api-key
+```
+
+API Key 只由 `server/` 读取，永远不会发送到浏览器。DeepSeek、通义、豆包、Claude 或 GPT 等兼容 Chat Completions 的服务可通过更换 `AI_BASE_URL`、模型和 Key 接入。
+
+后端会限制每个 IP 的每日免费生成次数（默认 3 次），缓存相同输入，且在超时、网络错误、无效 JSON 或无效字段时自动返回本地兜底 Boss。
+
 构建生产文件：
 
 ```bash
 npm run build
+```
+
+运行校验与过滤测试：
+
+```bash
+npm test
 ```
 
 触屏设备按住战场拖动飞船；桌面端可移动鼠标，或使用方向键 / WASD。飞船会自动向上射击。
@@ -27,6 +50,8 @@ npm run build
 - `src/systems/SkillSystem.js`：技能效果注册表。
 - `src/render/`：根据 Boss 外观描述生成几何风外形。
 - `src/ui/`：HUD、菜单与结算覆盖层。
+- `src/services/bossApi.js`：前端到本地 Boss API 的请求封装。
+- `server/`：AI 代理、输入过滤、Boss 数据校验、缓存、每日次数与兜底数据。
 
 ## 调参
 

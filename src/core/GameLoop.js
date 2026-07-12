@@ -7,12 +7,13 @@ import { FeedbackSystem } from "../systems/FeedbackSystem.js";
 import { SkillSystem } from "../systems/SkillSystem.js";
 
 export class GameLoop {
-  constructor({ canvas, input, hud, screens }) {
+  constructor({ canvas, input, hud, screens, onRequestBoss }) {
     this.canvas = canvas;
     this.ctx = canvas.getContext("2d");
     this.input = input;
     this.hud = hud;
     this.screens = screens;
+    this.onRequestBoss = onRequestBoss;
     this.width = CONFIG.canvasWidth;
     this.height = CONFIG.canvasHeight;
     this.bossRadius = CONFIG.bossRadius;
@@ -158,9 +159,9 @@ export class GameLoop {
     this.hud.hide();
     const elapsed = now - this.startedAt;
     const record = victory ? this.saveRecord(elapsed) : this.loadRecord();
-    this.screens.result({ victory, boss: this.boss.data, elapsed, record }, () => this.start(this.boss.data), () => {
+    this.screens.result({ victory, boss: this.boss.data, elapsed, record }, this.onRequestBoss, () => {
       this.state = "menu";
-      this.screens.menu((bossData) => this.start(bossData));
+      this.screens.menu(this.onRequestBoss);
     });
   }
 

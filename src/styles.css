@@ -58,6 +58,15 @@ h1 { margin: 8px 0 10px; font-size: clamp(32px, 10vw, 46px); line-height: 1; }
 h2 { margin: 8px 0 14px; font-size: 30px; }
 .subtitle, .result-line { color: #cbd5e1; line-height: 1.7; }
 .boss-picker { width: 100%; margin: 18px 0 12px; padding: 12px; color: #f8fafc; border: 1px solid #ffffff45; border-radius: 10px; background: #0b1020; }
+.boss-form { display: grid; gap: 10px; margin: 20px 0 10px; }
+.boss-input { width: 100%; padding: 13px; color: #f8fafc; border: 1px solid #ffffff45; border-radius: 10px; outline: none; background: #0b1020; }
+.boss-input:focus { border-color: #67e8f9; box-shadow: 0 0 0 3px #0891b244; }
+.random-word { width: 100%; }
+.example-words, .generation-count { margin: 14px 0 0; color: #94a3b8; font-size: 12px; }
+.generation-count { color: #facc15; }
+.form-error { min-height: 1.3em; margin: 10px 0 0; color: #fda4af; font-size: 13px; }
+.spinner { width: 42px; height: 42px; margin: 0 auto 16px; border: 4px solid #67e8f944; border-top-color: #67e8f9; border-radius: 50%; animation: spin .85s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
 .button-row { display: grid; gap: 10px; }
 button { padding: 13px 16px; color: #fff; font-weight: 800; cursor: pointer; border: 0; border-radius: 10px; background: linear-gradient(135deg, #0891b2, #2563eb); box-shadow: 0 5px 16px #0c4a6e88; }
 button.secondary { background: #334155; box-shadow: none; }

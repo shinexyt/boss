@@ -26,10 +26,10 @@ export class Boss {
     const rageMultiplier = this.isRaging ? 1.55 : 1;
     this.x = this.baseX + Math.sin(now * CONFIG.bossMoveSpeed * rageMultiplier) * CONFIG.bossMoveAmplitude;
     this.y = CONFIG.bossTopOffset + Math.sin(now * 0.002) * CONFIG.bossFloatAmplitude;
-    this.skillCooldown -= delta * 1000;
+    this.skillCooldown = Math.max(0, this.skillCooldown - delta * CONFIG.millisecondsPerFrame);
   }
 
-  canCast() { return this.skillCooldown <= 0 && !this.isDead; }
+  canCast() { return this.skillCooldown <= CONFIG.timerEpsilon && !this.isDead; }
 
   selectSkill() {
     const index = Math.floor(Math.random() * this.data.skills.length);
